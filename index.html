@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediaLab — Landing (Tailwind)</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font (похоже на “индустриальный” гротеск; можно заменить) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ["Montserrat", "ui-sans-serif", "system-ui"] },
+          colors: {
+            ink: "#0B0B0F",
+            panel: "#11111A",
+            line: "#232334",
+            accent: "#FC9F17",
+            muted: "#A6A6B3"
+          },
+          boxShadow: {
+            soft: "0 20px 60px rgba(0,0,0,.45)"
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* маленькие добавки для “tilda-like” ощущения */
+    .noise {
+      background-image: radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 6px 6px;
+      mix-blend-mode: overlay;
+      opacity: .25;
+      pointer-events: none;
+    }
+    .gridlines {
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 90px 90px;
+      opacity: .18;
+      pointer-events: none;
+    }
+    .reveal { opacity: 0; transform: translateY(16px); }
+    .reveal.is-in { opacity: 1; transform: translateY(0); transition: opacity .7s ease, transform .7s ease; }
+    .stroke-text { -webkit-text-stroke: 1px rgba(255,255,255,.18); color: transparent; }
+  </style>
+</head>
+
+<body class="bg-ink text-white font-sans antialiased selection:bg-accent/30">
+  <!-- bg decor -->
+  <div class="fixed inset-0 -z-10">
+    <div class="absolute inset-0 bg-gradient-to-b from-white/[0.04] via-transparent to-transparent"></div>
+    <div class="absolute inset-0 noise"></div>
+    <div class="absolute inset-0 gridlines"></div>
+
+    <!-- “уголки/круги” -->
+    <div class="absolute -top-24 -left-24 h-80 w-80 rounded-full bg-accent/15 blur-3xl"></div>
+    <div class="absolute top-32 -right-24 h-96 w-96 rounded-full bg-white/10 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 h-[520px] w-[920px] rounded-full bg-accent/10 blur-3xl"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 backdrop-blur border-b border-white/10 bg-ink/55">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="flex h-16 items-center justify-between">
+        <a href="#top" class="flex items-baseline gap-3">
+          <span class="text-xs tracking-[0.22em] text-white/60 uppercase">MASTER & Co.</span>
+          <span class="font-extrabold tracking-[0.16em] uppercase">MEDIA LAB</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm tracking-wide">
+          <a class="navlink text-white/70 hover:text-white transition" href="#about">ПРО НАС</a>
+          <a class="navlink text-white/70 hover:text-white transition" href="#events">EVENTS</a>
+          <a class="navlink text-white/70 hover:text-white transition" href="#services">ABOUT</a>
+          <a class="navlink text-white/70 hover:text-white transition" href="#team">TEAM</a>
+          <a class="navlink text-white/70 hover:text-white transition" href="#clients">КЛІЄНТИ</a>
+          <a class="navlink text-white/70 hover:text-white transition" href="#contacts">КОНТАКТИ</a>
+        </nav>
+
+        <button id="burger" class="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-xl border border-white/15 hover:border-white/30 transition">
+          <span class="sr-only">menu</span>
+          <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- mobile -->
+      <div id="mobileNav" class="md:hidden hidden pb-4">
+        <div class="grid gap-2 text-sm">
+          <a class="py-2 px-3 rounded-xl hover:bg-white/5" href="#about">ПРО НАС</a>
+          <a class="py-2 px-3 rounded-xl hover:bg-white/5" href="#events">EVENTS</a>
+          <a class="py-2 px-3 rounded-xl hover:bg-white/5" href="#services">ABOUT</a>
+          <a class="py-2 px-3 rounded-xl hover:bg-white/5" href="#team">TEAM</a>
+          <a class="py-2 px-3 rounded-xl hover:bg-white/5" href="#clients">КЛІЄНТИ</a>
+          <a class="py-2 px-3 rounded-xl hover:bg-white/5" href="#contacts">КОНТАКТИ</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="relative">
+    <div class="mx-auto max-w-7xl px-4 pt-14 pb-10 md:pt-20 md:pb-16">
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-7">
+          <div class="reveal">
+            <p class="text-xs tracking-[0.34em] uppercase text-white/60">ЛАБОРАТОРІЯ ЕФЕКТИВНИХ МЕДІА</p>
+            <h1 class="mt-4 text-4xl md:text-6xl font-extrabold tracking-[0.10em] uppercase">
+              MEDIA <span class="text-accent">LAB</span>
+            </h1>
+            <p class="mt-5 max-w-xl text-white/70 leading-relaxed">
+              Ми створюємо бренди, запускаємо рекламу та ведемо проєкти комплексно — з фокусом на результат і довгострокові цілі.
+            </p>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="#contacts" class="inline-flex items-center justify-center rounded-2xl bg-accent text-ink px-6 py-3 font-semibold shadow-soft hover:translate-y-[-1px] transition">
+                Залишити контакти
+              </a>
+              <a href="#projects" class="inline-flex items-center justify-center rounded-2xl border border-white/15 px-6 py-3 text-white/85 hover:border-white/30 hover:bg-white/5 transition">
+                Дивитися кейси
+              </a>
+            </div>
+          </div>
+
+          <!-- timeline / years -->
+          <div class="reveal mt-10">
+            <div class="flex items-center gap-4 text-sm text-white/60">
+              <span class="inline-flex items-center gap-2">
+                <span class="h-2 w-2 rounded-full bg-accent"></span> 2016
+              </span>
+              <div class="h-px flex-1 bg-white/10"></div>
+              <span>2023</span>
+            </div>
+
+            <div class="mt-4 text-6xl md:text-7xl font-extrabold tracking-[0.08em] stroke-text select-none">
+              CREATIVE • MEDIA • DIGITAL
+            </div>
+          </div>
+        </div>
+
+        <!-- right “collage” -->
+        <div class="lg:col-span-5">
+          <div class="reveal relative rounded-3xl border border-white/10 bg-white/5 p-5 overflow-hidden shadow-soft">
+            <div class="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-accent/20 blur-2xl"></div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <p class="text-xs tracking-[0.22em] uppercase text-white/60">FB</p>
+                <p class="mt-2 font-semibold">SMM</p>
+                <p class="mt-2 text-sm text-white/70">Стратегія + контент</p>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <p class="text-xs tracking-[0.22em] uppercase text-white/60">TW</p>
+                <p class="mt-2 font-semibold">Brand</p>
+                <p class="mt-2 text-sm text-white/70">Айдентика</p>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <p class="text-xs tracking-[0.22em] uppercase text-white/60">YT</p>
+                <p class="mt-2 font-semibold">Video</p>
+                <p class="mt-2 text-sm text-white/70">Продакшн</p>
+              </div>
+              <div class="rounded-2xl bg-white/5 border border-white/10 p-4">
+                <p class="text-xs tracking-[0.22em] uppercase text-white/60">ADS</p>
+                <p class="mt-2 font-semibold">Performance</p>
+                <p class="mt-2 text-sm text-white/70">Google / Meta</p>
+              </div>
+            </div>
+
+            <div class="mt-5 rounded-2xl border border-white/10 bg-gradient-to-r from-white/5 to-white/0 p-4">
+              <p class="text-sm text-white/80">
+                <span class="text-accent font-semibold">Комплексний підхід:</span>
+                працюємо як лабораторія — тестуємо, вимірюємо, масштабуємо.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- subtle arrow -->
+      <div class="reveal mt-10 flex justify-center">
+        <a href="#about" class="group inline-flex items-center gap-2 text-white/65 hover:text-white transition">
+          <span class="text-xs tracking-[0.22em] uppercase">Scroll</span>
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 group-hover:border-white/30 group-hover:bg-white/5 transition">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14" />
+              <path d="M19 12l-7 7-7-7" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT / “МИ — ДЛЯ ВАС” -->
+  <section id="about" class="py-14 md:py-18 border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="reveal flex items-end justify-between gap-6">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-extrabold tracking-[0.10em] uppercase">МИ — ДЛЯ ВАС</h2>
+          <p class="mt-3 text-white/70 max-w-2xl">
+            Робота з брендами, реклама та комплексний супровід — під ключ.
+          </p>
+        </div>
+        <div class="hidden md:flex items-center gap-2 text-xs tracking-[0.22em] uppercase text-white/55">
+          <span class="h-2 w-2 rounded-full bg-accent"></span> strategy • creatives • growth
+        </div>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-4">
+        <article class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 hover:bg-white/[0.07] transition">
+          <div class="flex items-start justify-between">
+            <h3 class="font-bold tracking-wide uppercase">РОБОТА З БРЕНДАМИ</h3>
+            <span class="text-accent font-extrabold text-lg">1</span>
+          </div>
+          <p class="mt-4 text-white/70 leading-relaxed">
+            Створимо новий бренд з нуля. Підвищимо впізнаваність наявного бренду.
+            Підготуємо digital рішення для вашого бренду в медіа.
+          </p>
+          <div class="mt-6 h-px bg-white/10"></div>
+          <div class="mt-5 flex flex-wrap gap-2 text-xs text-white/65">
+            <span class="px-3 py-1 rounded-full border border-white/10">неймінг</span>
+            <span class="px-3 py-1 rounded-full border border-white/10">айдентика</span>
+            <span class="px-3 py-1 rounded-full border border-white/10">стратегія</span>
+          </div>
+        </article>
+
+        <article class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 hover:bg-white/[0.07] transition">
+          <div class="flex items-start justify-between">
+            <h3 class="font-bold tracking-wide uppercase">РЕКЛАМА</h3>
+            <span class="text-accent font-extrabold text-lg">2</span>
+          </div>
+          <p class="mt-4 text-white/70 leading-relaxed">
+            Запустимо рекламу з нуля на всіх digital і не digital платформах.
+            Збільшимо ефективність діючих рекламних кампаній.
+          </p>
+          <div class="mt-6 h-px bg-white/10"></div>
+          <div class="mt-5 flex flex-wrap gap-2 text-xs text-white/65">
+            <span class="px-3 py-1 rounded-full border border-white/10">Google Ads</span>
+            <span class="px-3 py-1 rounded-full border border-white/10">Meta</span>
+            <span class="px-3 py-1 rounded-full border border-white/10">аналітика</span>
+          </div>
+        </article>
+
+        <article class="reveal rounded-3xl border border-white/10 bg-white/5 p-6 hover:bg-white/[0.07] transition">
+          <div class="flex items-start justify-between">
+            <h3 class="font-bold tracking-wide uppercase">КОМПЛЕКСНИЙ ПІДХІД</h3>
+            <span class="text-accent font-extrabold text-lg">3</span>
+          </div>
+          <p class="mt-4 text-white/70 leading-relaxed">
+            Працюємо у комплексі та відповідаємо за досягнення довгострокових цілей проєкту.
+          </p>
+          <div class="mt-6 h-px bg-white/10"></div>
+          <div class="mt-5 flex flex-wrap gap-2 text-xs text-white/65">
+            <span class="px-3 py-1 rounded-full border border-white/10">команда</span>
+            <span class="px-3 py-1 rounded-full border border-white/10">процеси</span>
+            <span class="px-3 py-1 rounded-full border border-white/10">ROI</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="py-12 md:py-16 border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="reveal rounded-3xl border border-white/10 bg-gradient-to-b from-white/6 to-white/0 p-6 md:p-10">
+        <div class="grid md:grid-cols-4 gap-6">
+          <div>
+            <p class="text-xs tracking-[0.22em] uppercase text-white/60">Запущених проектів</p>
+            <p class="mt-2 text-4xl md:text-5xl font-extrabold">
+              <span class="counter" data-to="30">0</span>
+            </p>
+            <p class="mt-2 text-sm text-white/65">з нуля</p>
+          </div>
+
+          <div>
+            <p class="text-xs tracking-[0.22em] uppercase text-white/60">Задоволених клієнтів</p>
+            <p class="mt-2 text-4xl md:text-5xl font-extrabold">
+              <span class="counter" data-to="99" data-suffix="%">0</span><span class="text-white/70"></span>
+            </p>
+            <p class="mt-2 text-sm text-white/65">повторні звернення</p>
+          </div>
+
+          <div>
+            <p class="text-xs tracking-[0.22em] uppercase text-white/60">Досвід</p>
+            <p class="mt-2 text-4xl md:text-5xl font-extrabold">
+              <span class="counter" data-to="6" data-prefix=">">0</span>
+            </p>
+            <p class="mt-2 text-sm text-white/65">років у digital</p>
+          </div>
+
+          <div>
+            <p class="text-xs tracking-[0.22em] uppercase text-white/60">Ефективність</p>
+            <p class="mt-2 text-4xl md:text-5xl font-extrabold">
+              <span class="counter" data-to="95" data-suffix="%">0</span>
+            </p>
+            <p class="mt-2 text-sm text-white/65">кампаній</p>
+          </div>
+        </div>
+
+        <p class="mt-8 text-white/70 leading-relaxed max-w-3xl">
+          У Facebook, Instagram, Google та на інших digital і не digital платформах — будуємо систему, а не разові “пости”.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES (tabs like “1.ПРОСУВАННЯ / 2.БРЕНДИНГ”) -->
+  <section id="services" class="py-14 md:py-18 border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-extrabold tracking-[0.10em] uppercase">ОСНОВНІ ПОСЛУГИ</h2>
+          <p class="mt-3 text-white/70 max-w-2xl">
+            Пакети з прозорими позиціями та цінами — без “води”.
+          </p>
+        </div>
+
+        <div class="reveal inline-flex rounded-2xl border border-white/10 bg-white/5 p-1">
+          <button class="tabBtn px-4 py-2 rounded-xl text-sm font-semibold text-white/80 hover:text-white transition"
+                  data-tab="promo">
+            1.ПРОСУВАННЯ
+          </button>
+          <button class="tabBtn px-4 py-2 rounded-xl text-sm font-semibold text-white/80 hover:text-white transition"
+                  data-tab="branding">
+            2.БРЕНДИНГ
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-8 grid lg:grid-cols-12 gap-6">
+        <div class="reveal lg:col-span-5 rounded-3xl border border-white/10 bg-white/5 p-6">
+          <h3 id="tabTitle" class="text-lg font-bold tracking-wide uppercase">ПРОСУВАННЯ</h3>
+          <p id="tabLead" class="mt-3 text-white/70 leading-relaxed">
+            Оформлення бізнес-профілю у Google та просування компанії через GoogleAds.
+          </p>
+
+          <div class="mt-6 space-y-3" id="tabList">
+            <!-- JS вставит пункты -->
+          </div>
+
+          <div class="mt-6 flex items-end justify-between gap-4">
+            <div>
+              <p class="text-xs tracking-[0.22em] uppercase text-white/60">Старт</p>
+              <p id="tabPrice" class="mt-1 text-2xl font-extrabold text-accent">від 3000 грн</p>
+            </div>
+            <a href="#contacts" class="inline-flex items-center justify-center rounded-2xl bg-white/10 border border-white/10 px-5 py-3 hover:bg-white/15 hover:border-white/20 transition">
+              Замовити
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal lg:col-span-7 rounded-3xl border border-white/10 bg-gradient-to-b from-white/6 to-white/0 p-6">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <p class="text-xs tracking-[0.22em] uppercase text-white/60">Підхід</p>
+              <p class="mt-2 font-semibold">Дані → Гіпотези → Тест → Масштаб</p>
+              <p class="mt-2 text-sm text-white/70">Вимірюємо результат і оптимізуємо кожен крок.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <p class="text-xs tracking-[0.22em] uppercase text-white/60">Система</p>
+              <p class="mt-2 font-semibold">Контент + реклама + аналітика</p>
+              <p class="mt-2 text-sm text-white/70">Щоб зростання було стабільним, а не випадковим.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <p class="text-xs tracking-[0.22em] uppercase text-white/60">Швидкість</p>
+              <p class="mt-2 font-semibold">Запуск за 7–14 днів</p>
+              <p class="mt-2 text-sm text-white/70">В залежності від готовності матеріалів.</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <p class="text-xs tracking-[0.22em] uppercase text-white/60">Прозорість</p>
+              <p class="mt-2 font-semibold">Звіти та KPI</p>
+              <p class="mt-2 text-sm text-white/70">Чітко: що зроблено і що це дало.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 0 -->
+      <div class="mt-10 grid lg:grid-cols-12 gap-6">
+        <div class="reveal lg:col-span-8 rounded-3xl border border-white/10 bg-white/5 p-7">
+          <h3 class="text-lg font-extrabold tracking-[0.10em] uppercase">3. ПРОЄКТ 0</h3>
+          <p class="mt-3 text-white/70 leading-relaxed">
+            Разом із стратегічним супроводом. Багатоканальний підхід для взаємодії з цільовими споживачами.
+          </p>
+
+          <ul class="mt-5 space-y-2 text-white/75">
+            <li class="flex gap-3"><span class="text-accent">•</span> Створення бренду (неймінг, концепція, айдентика, стиль тощо).</li>
+            <li class="flex gap-3"><span class="text-accent">•</span> Розробка маркетингової стратегії.</li>
+            <li class="flex gap-3"><span class="text-accent">•</span> Створення сайту (за потреби).</li>
+            <li class="flex gap-3"><span class="text-accent">•</span> Створення та оформлення сторінок у соціальних мережах.</li>
+            <li class="flex gap-3"><span class="text-accent">•</span> Вибір методів та каналів просування.</li>
+          </ul>
+        </div>
+
+        <div class="reveal lg:col-span-4 rounded-3xl border border-white/10 bg-gradient-to-b from-accent/18 to-white/0 p-7">
+          <p class="text-xs tracking-[0.22em] uppercase text-white/60">ціна за комплекс</p>
+          <p class="mt-2 text-4xl font-extrabold text-accent">від 30 000 грн</p>
+
+          <div class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4">
+            <p class="text-sm text-white/75">
+              Підійде, якщо хочеш “з нуля” і з командою, яка веде до результату.
+            </p>
+          </div>
+
+          <a href="#contacts" class="mt-6 inline-flex w-full items-center justify-center rounded-2xl bg-accent text-ink px-6 py-3 font-semibold hover:translate-y-[-1px] transition">
+            Обговорити
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXTRA SERVICES -->
+  <section class="py-14 md:py-18 border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="reveal">
+        <h2 class="text-2xl md:text-3xl font-extrabold tracking-[0.10em] uppercase">ДОДАТКОВІ ПОСЛУГИ</h2>
+        <p class="mt-3 text-white/70 max-w-2xl">
+          Дизайн, сайт та контент — як окремі продукти або як частина комплексу.
+        </p>
+      </div>
+
+      <div class="mt-10 grid md:grid-cols-3 gap-4">
+        <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
+          <h3 class="font-bold tracking-wide uppercase">ДИЗАЙН</h3>
+          <p class="mt-3 text-white/70">Логотипи, фірмовий стиль, банери, POS-матеріали.</p>
+          <p class="mt-6 text-accent font-extrabold text-2xl">Від 5000 грн</p>
+        </div>
+        <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
+          <h3 class="font-bold tracking-wide uppercase">САЙТ</h3>
+          <p class="mt-3 text-white/70">Сайт-візитка, корпоративний, персональний, лендинг.</p>
+          <p class="mt-6 text-accent font-extrabold text-2xl">Від 300 грн</p>
+          <p class="text-xs text-white/55 mt-1">за готовий продукт</p>
+        </div>
+        <div class="reveal rounded-3xl border border-white/10 bg-white/5 p-6">
+          <h3 class="font-bold tracking-wide uppercase">КОНТЕНТ</h3>
+          <p class="mt-3 text-white/70">SEO тексти, контент-плани, фото/відео, зйомка.</p>
+          <p class="mt-6 text-accent font-extrabold text-2xl">Від 100 грн</p>
+          <p class="text-xs text-white/55 mt-1">за 1000 знаків</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section id="clients" class="py-14 md:py-18 border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="reveal flex items-end justify-between gap-6">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-extrabold tracking-[0.10em] uppercase">НАШІ КЛІЄНТИ</h2>
+          <p class="mt-3 text-white/70">Логотипи (можеш підставити свої SVG/PNG).</p>
+        </div>
+      </div>
+
+      <!-- marquee -->
+      <div class="reveal mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white/5">
+        <div id="marquee" class="flex gap-4 whitespace-nowrap py-5 will-change-transform">
+          <!-- JS продублирует для бесконечности -->
+          <div class="logoChip">BUDINVESTCONTACT</div>
+          <div class="logoChip">RACE</div>
+          <div class="logoChip">SZ</div>
+          <div class="logoChip">AMOSOVA</div>
+          <div class="logoChip">KVADRO</div>
+          <div class="logoChip">GEODESY</div>
+          <div class="logoChip">MASTER&CO</div>
+          <div class="logoChip">MEDIA LAB</div>
+        </div>
+      </div>
+
+      <style>
+        .logoChip{
+          display:inline-flex; align-items:center; justify-content:center;
+          height:54px; padding:0 18px;
+          border:1px solid rgba(255,255,255,.12);
+          background: rgba(255,255,255,.05);
+          border-radius: 18px;
+          font-weight: 700;
+          letter-spacing:.08em;
+          color: rgba(255,255,255,.78);
+          text-transform: uppercase;
+          font-size: 12px;
+        }
+      </style>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="py-14 md:py-18 border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div>
+          <h2 class="text-2xl md:text-3xl font-extrabold tracking-[0.10em] uppercase">УСПІШНІ ПРОЄКТИ</h2>
+          <p class="mt-3 text-white/70 max-w-2xl">
+            Слайдер кейсів (додай реальні дані/посилання).
+          </p>
+        </div>
+
+        <div class="reveal flex gap-2">
+          <button id="prevProject" class="h-11 w-11 rounded-2xl border border-white/15 hover:border-white/30 hover:bg-white/5 transition">
+            <span class="sr-only">prev</span>
+            <svg class="h-4 w-4 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+          <button id="nextProject" class="h-11 w-11 rounded-2xl border border-white/15 hover:border-white/30 hover:bg-white/5 transition">
+            <span class="sr-only">next</span>
+            <svg class="h-4 w-4 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-10">
+        <div class="reveal relative overflow-hidden rounded-3xl border border-white/10 bg-white/5">
+          <div id="projectTrack" class="flex transition-transform duration-500 ease-out">
+            <!-- slide 1 -->
+            <div class="min-w-full p-7 md:p-10">
+              <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-7">
+                  <p class="text-xs tracking-[0.22em] uppercase text-white/60">кейc</p>
+                  <h3 class="mt-2 text-2xl md:text-3xl font-extrabold tracking-wide uppercase">
+                    BUDINVESTCONTACT
+                  </h3>
+                  <p class="mt-4 text-white/70 leading-relaxed">
+                    “Будінвестконтакт” — перший забудовник у Софіївській Борщагівці. Продаж квартир у ЖК.
+                  </p>
+
+                  <p class="mt-6 text-xs tracking-[0.22em] uppercase text-white/60">Виконані задачі</p>
+                  <ul class="mt-3 space-y-2 text-white/75">
+                    <li class="flex gap-3"><span class="text-accent">•</span> Бренд (неймінг, концепція, айдентика)</li>
+                    <li class="flex gap-3"><span class="text-accent">•</span> Маркетингова стратегія</li>
+                    <li class="flex gap-3"><span class="text-accent">•</span> Сайт + соцмережі + Google профіль</li>
+                  </ul>
+
+                  <a class="mt-8 inline-flex items-center justify-center rounded-full bg-accent text-ink px-6 py-3 font-semibold hover:translate-y-[-1px] transition"
+                     href="https://budinvestcontact.com" target="_blank" rel="noreferrer">
+                    САЙТ
+                  </a>
+                </div>
+
+                <div class="lg:col-span-5">
+                  <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-white/8 to-white/0 p-6">
+                    <p class="text-xs tracking-[0.22em] uppercase text-white/60">Preview</p>
+                    <div class="mt-4 aspect-[4/3] rounded-2xl bg-white/5 border border-white/10 grid place-items-center text-white/55">
+                      <!-- сюда вставь картинку кейса -->
+                      <span class="text-sm">IMAGE / MOCKUP</span>
+                    </div>
+                    <p class="mt-4 text-sm text-white/70">
+                      Підстав реальний скрін/мокап. (Я зробив блок “під Tilda” по відчуттю.)
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- slide 2 -->
+            <div class="min-w-full p-7 md:p-10">
+              <p class="text-xs tracking-[0.22em] uppercase text-white/60">кейc</p>
+              <h3 class="mt-2 text-2xl md:text-3xl font-extrabold tracking-wide uppercase">RACE</h3>
+              <p class="mt-4 text-white/70 leading-relaxed max-w-3xl">
+                We help create specialist portraits, develop ways of personnel training… (підстав свій опис).
+              </p>
+              <div class="mt-8 grid md:grid-cols-3 gap-4">
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-5">Brand audit</div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-5">Copywriting</div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-5">Brandbook</div>
+              </div>
+            </div>
+
+            <!-- slide 3 -->
+            <div class="min-w-full p-7 md:p-10">
+              <p class="text-xs tracking-[0.22em] uppercase text-white/60">кейc</p>
+              <h3 class="mt-2 text-2xl md:text-3xl font-extrabold tracking-wide uppercase">AMOSOVA</h3>
+              <p class="mt-4 text-white/70 leading-relaxed max-w-3xl">
+                Developing new products and business processes… (підстав свій опис).
+              </p>
+              <div class="mt-8 rounded-3xl border border-white/10 bg-white/5 p-6">
+                <p class="text-white/75">Timeline / KPI / Results — додай цифри.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- progress -->
+          <div class="absolute bottom-4 left-4 right-4">
+            <div class="h-1.5 rounded-full bg-white/10 overflow-hidden">
+              <div id="projectProgress" class="h-full w-1/3 bg-accent transition-all duration-500"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section id="contacts" class="py-14 md:py-18 border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-4">
+      <div class="reveal grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 rounded-3xl border border-white/10 bg-white/5 p-7 md:p-10">
+          <h2 class="text-2xl md:text-3xl font-extrabold tracking-[0.10em] uppercase">
+            ЗАЛИШТЕ СВОЇ КОНТАКТИ<br/>І ДАВАЙТЕ ТВОРИТИ
+          </h2>
+
+          <form id="leadForm" class="mt-8 space-y-4" novalidate>
+            <div>
+              <label class="text-xs tracking-[0.22em] uppercase text-white/60">Ім’я</label>
+              <input name="name" type="text" placeholder="ІМʼЯ"
+                     class="mt-2 w-full rounded-2xl border border-white/10 bg-ink/40 px-4 py-3 text-white placeholder:text-white/35 focus:outline-none focus:ring-2 focus:ring-accent/40" />
+              <p class="mt-1 text-xs text-red-400 hidden" data-err="name">Вкажи ім’я</p>
+            </div>
+            <div>
+              <label class="text-xs tracking-[0.22em] uppercase text-white/60">E-mail</label>
+              <input name="email" type="email" placeholder="E-MAIL"
+                     class="mt-2 w-full rounded-2xl border border-white/10 bg-ink/40 px-4 py-3 text-white placeholder:text-white/35 focus:outline-none focus:ring-2 focus:ring-accent/40" />
+              <p class="mt-1 text-xs text-red-400 hidden" data-err="email">Вкажи коректний email</p>
+            </div>
+
+            <button type="submit"
+                    class="w-full rounded-2xl bg-accent text-ink px-6 py-3 font-semibold shadow-soft hover:translate-y-[-1px] transition">
+              Відправити
+            </button>
+
+            <p id="formOk" class="text-sm text-green-400 hidden">Готово! Ми зв’яжемось з вами.</p>
+          </form>
+        </div>
+
+        <div class="lg:col-span-6 rounded-3xl border border-white/10 bg-gradient-to-b from-white/6 to-white/0 p-7 md:p-10">
+          <h3 class="text-xl font-extrabold tracking-[0.10em] uppercase">ДАВАЙТЕ СПІЛКУВАТИСЯ</h3>
+
+          <div class="mt-6 grid sm:grid-cols-2 gap-4">
+            <a class="rounded-2xl border border-white/10 bg-white/5 p-5 hover:bg-white/[0.07] transition" href="#">
+              <p class="text-xs tracking-[0.22em] uppercase text-white/60">Email</p>
+              <p class="mt-2 font-semibold">office@museum.uk</p>
+            </a>
+            <a class="rounded-2xl border border-white/10 bg-white/5 p-5 hover:bg-white/[0.07] transition" href="#">
+              <p class="text-xs tracking-[0.22em] uppercase text-white/60">Phone</p>
+              <p class="mt-2 font-semibold">+1 (999) 999-9999</p>
+            </a>
+            <a class="rounded-2xl border border-white/10 bg-white/5 p-5 hover:bg-white/[0.07] transition" href="#">
+              <p class="text-xs tracking-[0.22em] uppercase text-white/60">FB</p>
+              <p class="mt-2 font-semibold">Facebook</p>
+            </a>
+            <a class="rounded-2xl border border-white/10 bg-white/5 p-5 hover:bg-white/[0.07] transition" href="#">
+              <p class="text-xs tracking-[0.22em] uppercase text-white/60">YT</p>
+              <p class="mt-2 font-semibold">YouTube</p>
+            </a>
+          </div>
+
+          <div class="mt-8 rounded-3xl border border-white/10 bg-white/5 p-6">
+            <p class="text-white/70 leading-relaxed">
+              Настя, якщо хоч, можемо спробувати написати на реакты це все, але буде дорожче. Чекаю короче на лого и скажи шо по тексту, де тобі добавляти анімації?
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 py-10">
+    <div class="mx-auto max-w-7xl px-4 flex flex-col md:flex-row items-center justify-between gap-6">
+      <p class="text-xs tracking-[0.22em] uppercase text-white/55">© <span id="year"></span> MEDIA LAB</p>
+
+      <div class="flex items-center gap-4 text-sm text-white/70">
+        <a class="hover:text-white transition" href="#top">Вгору</a>
+        <span class="text-white/20">|</span>
+        <a class="hover:text-white transition" href="#clients">Клієнти</a>
+        <span class="text-white/20">|</span>
+        <a class="hover:text-white transition" href="#contacts">Контакти</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
